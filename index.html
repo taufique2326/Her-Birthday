@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Bush 💕</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ffb6c1, #ff69b4, #ffb6c1);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .hearts-container {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .heart {
+            position: absolute;
+            bottom: -50px;
+            font-size: 20px;
+            animation: floatUp linear infinite;
+            opacity: 0.7;
+        }
+
+        @keyframes floatUp {
+            0% { bottom: -50px; opacity: 0.8; transform: translateX(0) rotate(0deg); }
+            50% { opacity: 0.5; transform: translateX(30px) rotate(20deg); }
+            100% { bottom: 110vh; opacity: 0; transform: translateX(-30px) rotate(-20deg); }
+        }
+
+        .blob {
+            position: fixed;
+            border-radius: 50%;
+            background: rgba(255, 182, 193, 0.4);
+            animation: blobMove 6s ease-in-out infinite alternate;
+        }
+
+        .blob1 { width: 120px; height: 120px; top: 10%; left: -30px; animation-delay: 0s; }
+        .blob2 { width: 80px; height: 80px; top: 30%; right: -20px; animation-delay: 1s; background: rgba(255, 105, 180, 0.3); }
+        .blob3 { width: 100px; height: 100px; bottom: 20%; left: -20px; animation-delay: 2s; }
+        .blob4 { width: 60px; height: 60px; bottom: 10%; right: -10px; animation-delay: 0.5s; background: rgba(255, 20, 147, 0.2); }
+
+        @keyframes blobMove {
+            0% { transform: translateY(0) scale(1); }
+            100% { transform: translateY(-20px) scale(1.1); }
+        }
+
+        .page {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 30px 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .page1 { background: transparent; }
+
+        .birthday-card {
+            background: white;
+            border-radius: 25px;
+            padding: 35px 25px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(255, 105, 180, 0.3);
+            max-width: 360px;
+            width: 100%;
+            animation: cardFloat 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes cardFloat {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-10px); }
+        }
+
+        .birthday-card h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.2rem;
+            color: #ff69b4;
+            margin-bottom: 10px;
+        }
+
+        .birthday-card .name {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3rem;
+            color: #ff1493;
+            text-shadow: 2px 2px 10px rgba(255,20,147,0.3);
+            margin-bottom: 15px;
+        }
+
+        .birthday-card .emoji-row {
+            font-size: 2rem;
+            margin: 15px 0;
+            letter-spacing: 5px;
+        }
+
+        .birthday-card p {
+            font-size: 0.9rem;
+            color: #888;
+            line-height: 1.6;
+        }
+
+        .scroll-btn {
+            margin-top: 25px;
+            background: linear-gradient(135deg, #ff69b4, #ff1493);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.2rem;
+            box-shadow: 0 5px 15px rgba(255,20,147,0.4);
+            transition: transform 0.2s;
+        }
+
+        .scroll-btn:hover { transform: scale(1.05); }
+
+        .page2 { background: rgba(255,255,255,0.15); }
+
+        .memory-card {
+            background: white;
+            border-radius: 25px;
+            padding: 30px 25px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(255, 105, 180, 0.3);
+            max-width: 360px;
+            width: 100%;
+        }
+
+        .memory-card h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2rem;
+            color: #ff69b4;
+            margin-bottom: 20px;
+        }
+
+        .photo-box {
+            width: 160px;
+            height: 160px;
+            margin: 0 auto 15px;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 3px solid #ffb6c1;
+            background: linear-gradient(135deg, #ffe4e1, #ffb6c1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+        }
+
+        .photo-caption {
+            font-size: 0.75rem;
+            color: #aaa;
+            font-style: italic;
+            margin-bottom: 15px;
+        }
+
+        .memory-text {
+            font-size: 0.85rem;
+            color: #666;
+            line-height: 1.7;
+            padding: 15px;
+            background: #fff5f8;
+            border-radius: 15px;
+            border-left: 3px solid #ff69b4;
+        }
+
+        .page3 { background: transparent; }
+
+        .surprise-card {
+            background: white;
+            border-radius: 25px;
+            padding: 35px 25px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(255, 105, 180, 0.3);
+            max-width: 360px;
+            width: 100%;
+        }
+
+        .surprise-card h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2rem;
+            color: #ff69b4;
+            margin-bottom: 20px;
+        }
+
+        .reveal-btn {
+            background: linear-gradient(135deg, #ff69b4, #ff1493);
+            color: white;
+            border: none;
+            padding: 15px 35px;
+            border-radius: 50px;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.3rem;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(255,20,147,0.4);
+            transition: transform 0.2s;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .love-message {
+            display: none;
+            margin-top: 25px;
+            animation: fadeIn 1s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .love-message .big-heart {
+            font-size: 4rem;
+            animation: heartBeat 1s ease infinite;
+        }
+
+        @keyframes heartBeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        .love-message h3 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            color: #ff1493;
+            margin: 10px 0;
+        }
+
+        .love-message p {
+            font-size: 0.9rem;
+            color: #888;
+            line-height: 1.8;
+            margin-top: 10px;
+        }
+
+        .love-message .last-line {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.4rem;
+            color: #ff69b4;
+            margin-top: 15px;
+        }
+
+        .confetti-piece {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            top: -10px;
+            border-radius: 50%;
+            animation: confettiFall linear forwards;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        @keyframes confettiFall {
+            0% { top: -10px; opacity: 1; transform: rotate(0deg) translateX(0); }
+            100% { top: 110vh; opacity: 0; transform: rotate(720deg) translateX(100px); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="hearts-container" id="heartsContainer"></div>
+
+    <div class="blob blob1"></div>
+    <div class="blob blob2"></div>
+    <div class="blob blob3"></div>
+    <div class="blob blob4"></div>
+
+    <!-- PAGE 1: Happy Birthday -->
+    <div class="page page1" id="page1">
+        <div class="birthday-card">
+            <div class="emoji-row">🎂 🎉 🎁</div>
+            <h1>Happy Birthday</h1>
+            <div class="name">Bush 💕</div>
+            <p>Today is all about you...<br>Every happiness, every smile is just for you! 🌸</p>
+            <div class="emoji-row">✨ 🌹 ✨</div>
+            <button class="scroll-btn" onclick="scrollToPage('page2')">Our Memories 💌</button>
+        </div>
+    </div>
+
+    <!-- PAGE 2: Remember When -->
+    <div class="page page2" id="page2">
+        <div class="memory-card">
+            <h2>Remember When... 🌸</h2>
+            <div class="photo-box">👫</div>
+            <p class="photo-caption">(Imagine our favourite memory together here)</p>
+            <div class="memory-text">
+                Every moment we've spent together lives in my heart forever...<br><br>
+                Your smile, your eyes, your presence — everything feels so special to me.
+                Time spent with you is always the most beautiful time. 🌹
+            </div>
+            <button class="scroll-btn" style="margin-top:20px" onclick="scrollToPage('page3')">One Last Thing... 💝</button>
+        </div>
+    </div>
+
+    <!-- PAGE 3: One Last Thing -->
+    <div class="page page3" id="page3">
+        <div class="surprise-card">
+            <h2>One Last Thing... 💝</h2>
+            <p style="color:#aaa; font-size:0.85rem; margin-bottom:20px">Do you have the courage to press this? 😏</p>
+            <button class="reveal-btn" onclick="revealMessage()">💌 Open Your Gift</button>
+
+            <div class="love-message" id="loveMessage">
+                <div class="big-heart">💗</div>
+                <h3>I Love You, Bush</h3>
+                <p>
+                    Loving you is the most beautiful feeling I've ever had...<br>
+                    Your smile lights up my entire world. 🌹<br><br>
+                    Every morning begins with thoughts of you,<br>
+                    And every night ends with a prayer for you. ✨
+                </p>
+                <div class="last-line">
+                    💕 I Love You... Till My Last Breath 💕
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function createHeart() {
+            const container = document.getElementById('heartsContainer');
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = ['💕','❤️','🩷','💗','💓','💞'][Math.floor(Math.random()*6)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = (Math.random() * 15 + 10) + 'px';
+            heart.style.animationDuration = (Math.random() * 4 + 4) + 's';
+            heart.style.animationDelay = Math.random() * 2 + 's';
+            container.appendChild(heart);
+            setTimeout(() => heart.remove(), 8000);
+        }
+
+        setInterval(createHeart, 400);
+
+        function scrollToPage(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function revealMessage() {
+            document.getElementById('loveMessage').style.display = 'block';
+            document.querySelector('.reveal-btn').style.display = 'none';
+            launchConfetti();
+        }
+
+        function launchConfetti() {
+            const colors = ['#ff69b4','#ff1493','#ffb6c1','#ff6eb4','#fff','#ffcce0'];
+            for (let i = 0; i < 80; i++) {
+                setTimeout(() => {
+                    const c = document.createElement('div');
+                    c.classList.add('confetti-piece');
+                    c.style.left = Math.random() * 100 + 'vw';
+                    c.style.background = colors[Math.floor(Math.random()*colors.length)];
+                    c.style.width = c.style.height = (Math.random()*8+6) + 'px';
+                    c.style.animationDuration = (Math.random()*2+2) + 's';
+                    c.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+                    document.body.appendChild(c);
+                    setTimeout(() => c.remove(), 4000);
+                }, i * 30);
+            }
+        }
+    </script>
+</body>
+</html>
